@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2C4A24">
+  <meta name="description" content="Vida Plena - App de registros DBT y anímicos">
+  <title>Vida Plena - Registros</title>
+  
+  <!-- Fuentes -->
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital@0;1&family=Cormorant+Garamond:ital@0;1&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Manifest para PWA -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect fill='%232C4A24' width='192' height='192'/><text x='50%' y='50%' font-size='100' fill='%23F6F0E6' text-anchor='middle' dominant-baseline='middle' font-family='serif' font-weight='bold'>VP</text></svg>">
+  
+  <style>
+    /* ===== VARIABLES CSS ===== */
+    :root {
+      --salvia-oscuro: #2C4A24;
+      --salvia-medio: #4E7444;
+      --salvia-claro: #7FA870;
+      --salvia-palido: #B8CEB0;
+      --salvia-fondo: #EEF4E8;
+      --crema: #F6F0E6;
+      --crema-calida: #EDE7DB;
+      --crema-profunda: #D8CEBC;
+      --negro-calido: #181812;
+      --gris-muted: #5C5C54;
+      
+      --font-baskerville: 'Libre Baskerville', serif;
+      --font-cormorant: 'Cormorant Garamond', serif;
+      --font-source: 'Source Sans 3', sans-serif;
+      
+      --spacing-xs: 0.5rem;
+      --spacing-sm: 1rem;
+      --spacing-md: 1.5rem;
+      --spacing-lg: 2rem;
+      --spacing-xl: 3rem;
+      
+      --radius: 8px;
+      --radius-lg: 12px;
+      --shadow: 0 2px 8px rgba(0,0,0,0.08);
+      --shadow-md: 0 4px 16px rgba(0,0,0,0.12);
+    }
+
+    /* ===== RESET ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      font-family: var(--font-source);
+      background: var(--crema);
+      color: var(--negro-calido);
+      overflow-x: hidden;
+    }
+
+    /* ===== UTILIDADES ===== */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 var(--spacing-md);
+    }
+
+    .flex {
+      display: flex;
+    }
+
+    .flex-col {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .gap-sm { gap: var(--spacing-sm); }
+    .gap-md { gap: var(--spacing-md); }
+    .gap-lg { gap: var(--spacing-lg); }
+
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+
+    .text-center { text-align: center; }
+
+    .hidden { display: none !important; }
+
+    .pt-lg { padding-top: var(--spacing-lg); }
+    .pb-lg { padding-bottom: var(--spacing-lg); }
+    .px-md { padding: 0 var(--spacing-md); }
+
+    /* ===== TYPOGRAPHY ===== */
+    h1 {
+      font-family: var(--font-baskerville);
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--salvia-oscuro);
+      margin-bottom: var(--spacing-md);
+      line-height: 1.2;
+    }
+
+    h2 {
+      font-family: var(--font-baskerville);
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--salvia-oscuro);
+      margin-bottom: var(--spacing-md);
+    }
+
+    h3 {
+      font-family: var(--font-baskerville);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--salvia-medio);
+      margin-bottom: var(--spacing-sm);
+    }
+
+    p, label {
+      line-height: 1.6;
+      color: var(--negro-calido);
+    }
+
+    .text-muted {
+      color: var(--gris-muted);
+    }
+
+    /* ===== BOTONES ===== */
+    button {
+      font-family: var(--font-source);
+      font-weight: 600;
+      border: none;
+      border-radius: var(--radius);
+      padding: 0.75rem 1.5rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 1rem;
+    }
+
+    .btn-primary {
+      background: var(--salvia-oscuro);
+      color: var(--crema);
+    }
+
+    .btn-primary:hover {
+      background: var(--salvia-medio);
+      box-shadow: var(--shadow-md);
+    }
+
+    .btn-secondary {
+      background: var(--salvia-claro);
+      color: var(--crema);
+    }
+
+    .btn-secondary:hover {
+      background: var(--salvia-medio);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--salvia-medio);
+      color: var(--salvia-oscuro);
+    }
+
+    .btn-outline:hover {
+      background: var(--salvia-fondo);
+    }
+
+    .btn-small {
+      padding: 0.5rem 1rem;
+      font-size: 0.9rem;
+    }
+
+    .btn-block {
+      width: 100%;
+      margin-top: var(--spacing-md);
+    }
+
+    /* ===== FORMULARIOS ===== */
+    input, textarea, select {
+      font-family: var(--font-source);
+      font-size: 1rem;
+      padding: 0.75rem;
+      border: 1px solid var(--salvia-palido);
+      border-radius: var(--radius);
+      background: white;
+      color: var(--negro-calido);
+      width: 100%;
+      transition: border-color 0.2s;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--salvia-medio);
+      box-shadow: 0 0 0 3px rgba(78, 116, 68, 0.1);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: var(--spacing-xs);
+      font-weight: 600;
+      color: var(--salvia-oscuro);
+    }
+
+    .form-group {
+      margin-bottom: var(--spacing-md);
+    }
+
+    /* ===== CARDS ===== */
+    .card {
+      background: white;
+      border-radius: var(--radius-lg);
+      padding: var(--spacing-lg);
+      box-shadow: var(--shadow);
+      transition: all 0.2s;
+    }
+
+    .card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .card-header {
+      background: var(--salvia-fondo);
+      padding: var(--spacing-md);
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+      margin: calc(var(--spacing-lg) * -1) calc(var(--spacing-lg) * -1) var(--spacing-lg) calc(var(--spacing-lg) * -1);
+      border-bottom: 2px solid var(--salvia-palido);
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      background: var(--crema-calida);
+      border-bottom: 2px solid var(--salvia-palido);
+      padding: var(--spacing-md) 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow);
+    }
+
+    header .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: var(--font-baskerville);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--salvia-oscuro);
+      text-decoration: none;
+    }
+
+    .nav-user {
+      display: flex;
+      gap: var(--spacing-md);
+      align-items: center;
+    }
+
+    .user-info {
+      text-align: right;
+    }
+
+    .user-name {
+      font-weight: 600;
+      color: var(--salvia-oscuro);
+    }
+
+    .user-type {
+      font-size: 0.85rem;
+      color: var(--gris-muted);
+    }
+
+    /* ===== MAIN CONTENT ===== */
+    main {
+      min-height: calc(100vh - 200px);
+      padding: var(--spacing-lg) 0;
+    }
+
+    /* ===== SECCIONES ===== */
+    .section {
+      margin-bottom: var(--spacing-xl);
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-sm);
+      margin-bottom: var(--spacing-lg);
+    }
+
+    .section-title h2 {
+      margin: 0;
+    }
+
+    .section-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--salvia-fondo);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      color: var(--salvia-oscuro);
+    }
+
+    /* ===== DASHBOARD GRID ===== */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: var(--spacing-lg);
+      margin-bottom: var(--spacing-xl);
+    }
+
+    .dashboard-card {
+      background: white;
+      border-radius: var(--radius-lg);
+      padding: var(--spacing-lg);
+      border-left: 4px solid var(--salvia-medio);
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .dashboard-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-left-color: var(--salvia-claro);
+    }
+
+    .dashboard-card h3 {
+      margin: 0 0 var(--spacing-xs) 0;
+    }
+
+    .dashboard-card-meta {
+      font-size: 0.9rem;
+      color: var(--gris-muted);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* ===== TABS ===== */
+    .tabs {
+      display: flex;
+      gap: var(--spacing-sm);
+      border-bottom: 2px solid var(--salvia-palido);
+      margin-bottom: var(--spacing-lg);
+      flex-wrap: wrap;
+    }
+
+    .tab {
+      padding: var(--spacing-md) 0;
+      border: none;
+      background: none;
+      color: var(--gris-muted);
+      font-family: var(--font-source);
+      font-weight: 600;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      transition: all 0.2s;
+      font-size: 1rem;
+    }
+
+    .tab:hover {
+      color: var(--salvia-medio);
+    }
+
+    .tab.active {
+      color: var(--salvia-oscuro);
+      border-bottom-color: var(--salvia-oscuro);
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    /* ===== MODAL ===== */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: white;
+      border-radius: var(--radius-lg);
+      padding: var(--spacing-lg);
+      max-width: 600px;
+      width: 90%;
+      max-height: 80vh;
+      overflow-y: auto;
+      position: relative;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--spacing-lg);
+      border-bottom: 2px solid var(--salvia-fondo);
+      padding-bottom: var(--spacing-md);
+    }
+
+    .modal-header h2 {
+      margin: 0;
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--gris-muted);
+    }
+
+    /* ===== ALERTAS ===== */
+    .alert {
+      padding: var(--spacing-md);
+      border-radius: var(--radius);
+      margin-bottom: var(--spacing-md);
+      display: none;
+      border-left: 4px solid;
+    }
+
+    .alert.show {
+      display: block;
+    }
+
+    .alert-success {
+      background: #E8F5E9;
+      border-color: #4CAF50;
+      color: #2E7D32;
+    }
+
+    .alert-error {
+      background: #FFEBEE;
+      border-color: #F44336;
+      color: #C62828;
+    }
+
+    .alert-info {
+      background: #E3F2FD;
+      border-color: #2196F3;
+      color: #1565C0;
+    }
+
+    /* ===== LOADING ===== */
+    .spinner {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 3px solid var(--salvia-palido);
+      border-top-color: var(--salvia-oscuro);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      h1 { font-size: 2rem; }
+      h2 { font-size: 1.5rem; }
+      h3 { font-size: 1.2rem; }
+      
+      .container {
+        padding: 0 var(--spacing-sm);
+      }
+
+      header .container {
+        flex-direction: column;
+        gap: var(--spacing-sm);
+      }
+
+      .dashboard-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .modal-content {
+        width: 95%;
+      }
+
+      button {
+        padding: 0.65rem 1.25rem;
+        font-size: 0.95rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ===== HEADER ===== -->
+  <header id="mainHeader" class="hidden">
+    <div class="container">
+      <div class="logo">VP</div>
+      <div class="nav-user">
+        <div class="user-info">
+          <div class="user-name" id="userName">Usuario</div>
+          <div class="user-type" id="userType">Tipo</div>
+        </div>
+        <button class="btn-outline btn-small" onclick="app.logout()">Salir</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== MAIN ===== -->
+  <main class="container">
+    <!-- LOGIN SCREEN -->
+    <div id="loginScreen" class="pt-lg pb-lg">
+      <div style="max-width: 400px; margin: var(--spacing-xl) auto;">
+        <h1 class="text-center" style="margin-bottom: var(--spacing-xl);">
+          Vida Plena
+        </h1>
+        
+        <div class="card">
+          <div class="card-header">
+            <h2 style="margin: 0;">Acceso</h2>
+          </div>
+
+          <div id="loginAlert" class="alert"></div>
+
+          <form id="loginForm" onsubmit="app.handleLogin(event)">
+            <div class="form-group">
+              <label for="loginEmail">Email</label>
+              <input type="email" id="loginEmail" required>
+            </div>
+
+            <div class="form-group">
+              <label for="loginPassword">Contraseña</label>
+              <input type="password" id="loginPassword" required>
+            </div>
+
+            <button type="submit" class="btn-primary btn-block" id="loginBtn">Acceder</button>
+          </form>
+
+          <p class="text-center text-muted" style="margin-top: var(--spacing-lg); font-size: 0.9rem;">
+            ¿No tenés cuenta? <a href="#" onclick="app.showRegister()" style="color: var(--salvia-medio); text-decoration: none;">Crear una</a>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- REGISTER SCREEN -->
+    <div id="registerScreen" class="hidden pt-lg pb-lg">
+      <div style="max-width: 500px; margin: var(--spacing-xl) auto;">
+        <h1 class="text-center" style="margin-bottom: var(--spacing-xl);">
+          Crear Cuenta
+        </h1>
+
+        <div class="card">
+          <div id="registerAlert" class="alert"></div>
+
+          <form id="registerForm" onsubmit="app.handleRegister(event)">
+            <div class="form-group">
+              <label for="registerEmail">Email</label>
+              <input type="email" id="registerEmail" required>
+            </div>
+
+            <div class="form-group">
+              <label for="registerPassword">Contraseña</label>
+              <input type="password" id="registerPassword" required>
+            </div>
+
+            <div class="form-group">
+              <label for="registerType">¿Sos profesional o paciente?</label>
+              <select id="registerType" onchange="app.updateRegisterForm()">
+                <option value="paciente">Paciente</option>
+                <option value="profesional">Profesional</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="registerName">Nombre completo</label>
+              <input type="text" id="registerName" required>
+            </div>
+
+            <div class="form-group">
+              <label for="registerAge">Edad</label>
+              <input type="number" id="registerAge" required>
+            </div>
+
+            <div id="pacienteFields">
+              <div class="form-group">
+                <label for="fechaInicio">Fecha de inicio del tratamiento</label>
+                <input type="date" id="fechaInicio">
+              </div>
+
+              <div class="form-group">
+                <label for="medicacion">Medicación (separar con coma)</label>
+                <input type="text" id="medicacion" placeholder="Ej: Litio 500mg, Paroxetina 20mg">
+              </div>
+
+              <div class="form-group">
+                <label for="dosis">Dosis (separar con coma)</label>
+                <input type="text" id="dosis" placeholder="Ej: 1 vez/día, 2 veces/día">
+              </div>
+
+              <div class="form-group">
+                <label for="contacto">Contacto (teléfono o email)</label>
+                <input type="text" id="contacto">
+              </div>
+            </div>
+
+            <button type="submit" class="btn-primary btn-block" id="registerBtn">Crear Cuenta</button>
+          </form>
+
+          <p class="text-center text-muted" style="margin-top: var(--spacing-lg); font-size: 0.9rem;">
+            ¿Ya tenés cuenta? <a href="#" onclick="app.showLogin()" style="color: var(--salvia-medio); text-decoration: none;">Acceder</a>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- DASHBOARD SCREEN -->
+    <div id="dashboardScreen" class="hidden">
+      <!-- PACIENTE DASHBOARD -->
+      <div id="pacienteDashboard" class="hidden">
+        <div class="section">
+          <div class="section-title">
+            <div class="section-icon">📊</div>
+            <h2>Mis Registros</h2>
+          </div>
+
+          <div class="tabs">
+            <button class="tab active" onclick="app.switchTab('registrosDiarios')">Registros Diarios</button>
+            <button class="tab" onclick="app.switchTab('registrosAnimicos')">Registros Anímicos</button>
+            <button class="tab" onclick="app.switchTab('misProfesionales')">Mis Profesionales</button>
+          </div>
+
+          <!-- Registros Diarios -->
+          <div id="registrosDiarios" class="tab-content active">
+            <button class="btn-primary" onclick="app.openModalNuevoRegistroDiario()">
+              + Nuevo Registro Diario
+            </button>
+
+            <div id="listRegistrosDiarios" style="margin-top: var(--spacing-lg);">
+              <p class="text-muted">Cargando registros...</p>
+            </div>
+          </div>
+
+          <!-- Registros Anímicos -->
+          <div id="registrosAnimicos" class="tab-content hidden">
+            <button class="btn-primary" onclick="app.openModalNuevoRegistroAnimico()">
+              + Nuevo Registro Anímico
+            </button>
+
+            <div id="listRegistrosAnimicos" style="margin-top: var(--spacing-lg);">
+              <p class="text-muted">Cargando registros...</p>
+            </div>
+          </div>
+
+          <!-- Mis Profesionales -->
+          <div id="misProfesionales" class="tab-content hidden">
+            <button class="btn-secondary" onclick="app.openModalVincularProfesional()">
+              + Agregar Profesional
+            </button>
+
+            <div id="listProfesionales" style="margin-top: var(--spacing-lg);">
+              <p class="text-muted">Cargando profesionales...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROFESIONAL DASHBOARD -->
+      <div id="profesionalDashboard" class="hidden">
+        <div class="section">
+          <div class="section-title">
+            <div class="section-icon">👥</div>
+            <h2>Mis Pacientes</h2>
+          </div>
+
+          <div class="card" style="background: var(--salvia-fondo); border-left: none;">
+            <p>Tu código de acceso para que los pacientes se vinculen:</p>
+            <h3 style="font-family: 'Courier New', monospace; letter-spacing: 2px; color: var(--salvia-oscuro);" id="codigoAcceso">CARGANDO...</h3>
+            <p class="text-muted">Comparte este código con tus pacientes</p>
+          </div>
+
+          <button class="btn-primary" onclick="app.openModalNuevoPaciente()" style="margin-top: var(--spacing-lg);">
+            + Crear Nuevo Paciente
+          </button>
+
+          <div id="listPacientes" style="margin-top: var(--spacing-lg); margin-bottom: var(--spacing-xl);">
+            <p class="text-muted">Cargando pacientes...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===== MODALES ===== -->
+
+  <!-- MODAL: Nuevo Registro Diario -->
+  <div id="modalNuevoRegistroDiario" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Nuevo Registro Diario</h2>
+        <button class="modal-close" onclick="app.closeModal('modalNuevoRegistroDiario')">✕</button>
+      </div>
+
+      <form id="formRegistroDiario" onsubmit="app.handleNuevoRegistroDiario(event)">
+        <!-- Conductas Problema -->
+        <h3>Conductas Problema</h3>
+        <div id="conductasProblemaContainer" class="form-group">
+          <button type="button" class="btn-secondary btn-small" onclick="app.addConductaProblema()">+ Agregar Conducta</button>
+        </div>
+
+        <!-- Habilidades -->
+        <h3>Habilidades Usadas</h3>
+        <div id="habilidadesContainer" class="form-group">
+          <button type="button" class="btn-secondary btn-small" onclick="app.addHabilidad()">+ Agregar Habilidad</button>
+        </div>
+
+        <!-- Planes de Crisis -->
+        <h3>Planes/Usos de Crisis</h3>
+        <div id="planesContainer" class="form-group">
+          <button type="button" class="btn-secondary btn-small" onclick="app.addPlanCrisis()">+ Agregar Plan</button>
+        </div>
+
+        <!-- Notas -->
+        <div class="form-group">
+          <label for="notasRegistroDiario">Notas Personales</label>
+          <textarea id="notasRegistroDiario" placeholder="Cómo te sentiste hoy..."></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary btn-block">Guardar Registro</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Nuevo Registro Anímico -->
+  <div id="modalNuevoRegistroAnimico" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Nuevo Registro Anímico</h2>
+        <button class="modal-close" onclick="app.closeModal('modalNuevoRegistroAnimico')">✕</button>
+      </div>
+
+      <form id="formRegistroAnimico" onsubmit="app.handleNuevoRegistroAnimico(event)">
+        <div class="form-group">
+          <label for="mesAnimico">Mes</label>
+          <select id="mesAnimico">
+            <option value="1">Enero</option>
+            <option value="2">Febrero</option>
+            <option value="3">Marzo</option>
+            <option value="4">Abril</option>
+            <option value="5">Mayo</option>
+            <option value="6">Junio</option>
+            <option value="7">Julio</option>
+            <option value="8">Agosto</option>
+            <option value="9">Septiembre</option>
+            <option value="10">Octubre</option>
+            <option value="11">Noviembre</option>
+            <option value="12">Diciembre</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="añoAnimico">Año</label>
+          <input type="number" id="añoAnimico">
+        </div>
+
+        <div id="diasAnimicosContainer" class="form-group">
+          <p class="text-muted">Los campos de días se cargarán aquí...</p>
+        </div>
+
+        <button type="submit" class="btn-primary btn-block">Guardar Registro</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Vincular Profesional -->
+  <div id="modalVincularProfesional" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Agregar Profesional</h2>
+        <button class="modal-close" onclick="app.closeModal('modalVincularProfesional')">✕</button>
+      </div>
+
+      <form id="formVincularProfesional" onsubmit="app.handleVincularProfesional(event)">
+        <div class="form-group">
+          <label for="codigoAccesoProfesional">Código de Acceso del Profesional</label>
+          <input type="text" id="codigoAccesoProfesional" placeholder="Ej: ABC123" maxlength="6" required>
+          <p class="text-muted" style="font-size: 0.85rem; margin-top: var(--spacing-xs);">Pedile este código a tu profesional</p>
+        </div>
+
+        <div id="alertVincular" class="alert"></div>
+
+        <button type="submit" class="btn-primary btn-block">Vincular Profesional</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Crear Nuevo Paciente (Profesional) -->
+  <div id="modalNuevoPaciente" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Crear Nuevo Paciente</h2>
+        <button class="modal-close" onclick="app.closeModal('modalNuevoPaciente')">✕</button>
+      </div>
+
+      <form id="formNuevoPaciente" onsubmit="app.handleNuevoPaciente(event)">
+        <div class="form-group">
+          <label for="nombrePaciente">Nombre completo</label>
+          <input type="text" id="nombrePaciente" required>
+        </div>
+
+        <div class="form-group">
+          <label for="emailPaciente">Email</label>
+          <input type="email" id="emailPaciente" required>
+        </div>
+
+        <div class="form-group">
+          <label for="passwordPaciente">Contraseña temporal</label>
+          <input type="password" id="passwordPaciente" required>
+        </div>
+
+        <div class="form-group">
+          <label for="edadPaciente">Edad</label>
+          <input type="number" id="edadPaciente" required>
+        </div>
+
+        <div class="form-group">
+          <label for="fechaInicioPaciente">Fecha de inicio del tratamiento</label>
+          <input type="date" id="fechaInicioPaciente">
+        </div>
+
+        <div class="form-group">
+          <label for="medicacionPaciente">Medicación</label>
+          <input type="text" id="medicacionPaciente" placeholder="Ej: Litio 500mg, Paroxetina 20mg">
+        </div>
+
+        <div class="form-group">
+          <label for="dosisPaciente">Dosis</label>
+          <input type="text" id="dosisPaciente" placeholder="Ej: 1 vez/día, 2 veces/día">
+        </div>
+
+        <div class="form-group">
+          <label for="contactoPaciente">Contacto</label>
+          <input type="text" id="contactoPaciente">
+        </div>
+
+        <div id="alertNuevoPaciente" class="alert"></div>
+
+        <button type="submit" class="btn-primary btn-block">Crear Paciente</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- SCRIPTS -->
+  <script type="module">
+    import {
+      auth,
+      db,
+      registrarUsuario,
+      login,
+      logout,
+      obtenerUsuario,
+      obtenerPacientes,
+      vincularConProfesional,
+      crearRegistroDiario,
+      crearRegistroAnimico,
+      obtenerRegistrosDiarios,
+      obtenerRegistrosAnimicos,
+      agregarNotaRegistro,
+      onAuthChange,
+      generarCodigo
+    } from './vidaplena-app-config.js';
+
+    // ===== APP OBJECT =====
+    window.app = {
+      usuario: null,
+
+      // ===== INIT =====
+      init() {
+        console.log('Inicializando app...');
+        onAuthChange((usuario) => {
+          if (usuario) {
+            this.usuario = usuario;
+            this.showDashboard();
+          } else {
+            this.usuario = null;
+            this.showLogin();
+          }
+        });
+      },
+
+      // ===== AUTENTICACIÓN =====
+      showLogin() {
+        document.getElementById('loginScreen').classList.remove('hidden');
+        document.getElementById('registerScreen').classList.add('hidden');
+        document.getElementById('dashboardScreen').classList.add('hidden');
+        document.getElementById('mainHeader').classList.add('hidden');
+      },
+
+      showRegister() {
+        document.getElementById('loginScreen').classList.add('hidden');
+        document.getElementById('registerScreen').classList.remove('hidden');
+        document.getElementById('dashboardScreen').classList.add('hidden');
+      },
+
+      showLogin() {
+        document.getElementById('loginScreen').classList.remove('hidden');
+        document.getElementById('registerScreen').classList.add('hidden');
+      },
+
+      async handleLogin(event) {
+        event.preventDefault();
+        const email = document.getElementById('loginEmail').value;
+        const password = document.getElementById('loginPassword').value;
+        const btn = document.getElementById('loginBtn');
+        const alert = document.getElementById('loginAlert');
+
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner"></span> Accediendo...';
+
+        const result = await login(email, password);
+        if (result.success) {
+          this.showAlert(alert, 'Acceso exitoso', 'success');
+        } else {
+          this.showAlert(alert, result.error, 'error');
+          btn.disabled = false;
+          btn.innerHTML = 'Acceder';
+        }
+      },
+
+      async handleRegister(event) {
+        event.preventDefault();
+        const email = document.getElementById('registerEmail').value;
+        const password = document.getElementById('registerPassword').value;
+        const tipo = document.getElementById('registerType').value;
+        const nombre = document.getElementById('registerName').value;
+        const edad = parseInt(document.getElementById('registerAge').value);
+        const alert = document.getElementById('registerAlert');
+        const btn = document.getElementById('registerBtn');
+
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner"></span> Creando cuenta...';
+
+        const datosAdicionales = { nombre, edad };
+
+        if (tipo === 'paciente') {
+          const fechaInicio = document.getElementById('fechaInicio').value;
+          const medicacion = document.getElementById('medicacion').value.split(',').map(m => m.trim()).filter(m => m);
+          const dosis = document.getElementById('dosis').value.split(',').map(d => d.trim()).filter(d => d);
+          const contacto = document.getElementById('contacto').value;
+
+          datosAdicionales.fechaInicio = fechaInicio ? new Date(fechaInicio) : null;
+          datosAdicionales.medicacion = medicacion;
+          datosAdicionales.dosis = dosis;
+          datosAdicionales.contacto = contacto;
+        }
+
+        const result = await registrarUsuario(email, password, tipo, datosAdicionales);
+
+        if (result.success) {
+          this.showAlert(alert, 'Cuenta creada exitosamente. Accediendo...', 'success');
+          setTimeout(() => this.showDashboard(), 2000);
+        } else {
+          this.showAlert(alert, result.error, 'error');
+          btn.disabled = false;
+          btn.innerHTML = 'Crear Cuenta';
+        }
+      },
+
+      updateRegisterForm() {
+        const tipo = document.getElementById('registerType').value;
+        const pacienteFields = document.getElementById('pacienteFields');
+        pacienteFields.style.display = tipo === 'paciente' ? 'block' : 'none';
+      },
+
+      async logout() {
+        await logout();
+        this.showLogin();
+      },
+
+      // ===== DASHBOARD =====
+      showDashboard() {
+        document.getElementById('loginScreen').classList.add('hidden');
+        document.getElementById('registerScreen').classList.add('hidden');
+        document.getElementById('dashboardScreen').classList.remove('hidden');
+        document.getElementById('mainHeader').classList.remove('hidden');
+
+        document.getElementById('userName').textContent = this.usuario.nombre;
+        document.getElementById('userType').textContent = this.usuario.tipo === 'profesional' ? 'Profesional' : 'Paciente';
+
+        if (this.usuario.tipo === 'paciente') {
+          document.getElementById('pacienteDashboard').classList.remove('hidden');
+          document.getElementById('profesionalDashboard').classList.add('hidden');
+          this.loadPacienteDashboard();
+        } else {
+          document.getElementById('pacienteDashboard').classList.add('hidden');
+          document.getElementById('profesionalDashboard').classList.remove('hidden');
+          this.loadProfesionalDashboard();
+        }
+      },
+
+      async loadPacienteDashboard() {
+        // Cargar registros diarios
+        const registrosDiarios = await obtenerRegistrosDiarios(this.usuario.uid);
+        this.renderRegistrosDiarios(registrosDiarios);
+
+        // Cargar registros anímicos
+        const registrosAnimicos = await obtenerRegistrosAnimicos(this.usuario.uid);
+        this.renderRegistrosAnimicos(registrosAnimicos);
+
+        // Cargar profesionales
+        this.renderProfesionales();
+      },
+
+      async loadProfesionalDashboard() {
+        document.getElementById('codigoAcceso').textContent = this.usuario.codigoAcceso;
+        const pacientes = await obtenerPacientes(this.usuario.uid);
+        this.renderPacientes(pacientes);
+      },
+
+      renderRegistrosDiarios(registros) {
+        const container = document.getElementById('listRegistrosDiarios');
+        if (registros.length === 0) {
+          container.innerHTML = '<p class="text-muted">No hay registros diarios aún.</p>';
+          return;
+        }
+
+        container.innerHTML = registros.map(r => `
+          <div class="card" style="margin-bottom: var(--spacing-md);">
+            <h3>${new Date(r.fecha.toDate()).toLocaleDateString()}</h3>
+            <p class="text-muted">Semana ${r.semana}, ${r.año}</p>
+            <p>${r.notas || 'Sin notas'}</p>
+            <button class="btn-outline btn-small" onclick="app.viewRegistroDiario('${r.id}')">Ver Detalle</button>
+          </div>
+        `).join('');
+      },
+
+      renderRegistrosAnimicos(registros) {
+        const container = document.getElementById('listRegistrosAnimicos');
+        const meses = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+
+        if (registros.length === 0) {
+          container.innerHTML = '<p class="text-muted">No hay registros anímicos aún.</p>';
+          return;
+        }
+
+        container.innerHTML = registros.map(r => `
+          <div class="card" style="margin-bottom: var(--spacing-md);">
+            <h3>${meses[r.mes - 1]} ${r.año}</h3>
+            <p class="text-muted">${r.datos.length} días registrados</p>
+            <button class="btn-outline btn-small" onclick="app.viewRegistroAnimico('${r.id}')">Ver Detalle</button>
+          </div>
+        `).join('');
+      },
+
+      renderProfesionales() {
+        const container = document.getElementById('listProfesionales');
+        const profesionales = this.usuario.profesionales || [];
+
+        if (profesionales.length === 0) {
+          container.innerHTML = '<p class="text-muted">No tienes profesionales asignados aún.</p>';
+          return;
+        }
+
+        container.innerHTML = '<p class="text-muted">Cargando profesionales...</p>';
+      },
+
+      renderPacientes(pacientes) {
+        const container = document.getElementById('listPacientes');
+
+        if (pacientes.length === 0) {
+          container.innerHTML = '<p class="text-muted">No tienes pacientes asignados aún.</p>';
+          return;
+        }
+
+        container.innerHTML = pacientes.map(p => `
+          <div class="dashboard-card">
+            <h3>${p.nombre}</h3>
+            <div class="dashboard-card-meta">
+              <span>${p.edad} años</span>
+              <span class="text-muted">${p.medicacion?.length || 0} medicamentos</span>
+            </div>
+            <button class="btn-outline btn-small" onclick="app.viewPaciente('${p.uid}')" style="margin-top: var(--spacing-md);">Ver Registros</button>
+          </div>
+        `).join('');
+      },
+
+      // ===== MODALES =====
+      openModalNuevoRegistroDiario() {
+        this.resetFormRegistroDiario();
+        document.getElementById('modalNuevoRegistroDiario').classList.add('active');
+      },
+
+      openModalNuevoRegistroAnimico() {
+        const ahora = new Date();
+        document.getElementById('mesAnimico').value = ahora.getMonth() + 1;
+        document.getElementById('añoAnimico').value = ahora.getFullYear();
+        document.getElementById('modalNuevoRegistroAnimico').classList.add('active');
+      },
+
+      openModalVincularProfesional() {
+        document.getElementById('modalVincularProfesional').classList.add('active');
+      },
+
+      openModalNuevoPaciente() {
+        document.getElementById('modalNuevoPaciente').classList.add('active');
+      },
+
+      closeModal(id) {
+        document.getElementById(id).classList.remove('active');
+      },
+
+      // ===== FORMULARIOS =====
+      resetFormRegistroDiario() {
+        document.getElementById('formRegistroDiario').reset();
+        document.getElementById('conductasProblemaContainer').innerHTML = '<button type="button" class="btn-secondary btn-small" onclick="app.addConductaProblema()">+ Agregar Conducta</button>';
+        document.getElementById('habilidadesContainer').innerHTML = '<button type="button" class="btn-secondary btn-small" onclick="app.addHabilidad()">+ Agregar Habilidad</button>';
+        document.getElementById('planesContainer').innerHTML = '<button type="button" class="btn-secondary btn-small" onclick="app.addPlanCrisis()">+ Agregar Plan</button>';
+      },
+
+      addConductaProblema() {
+        const container = document.getElementById('conductasProblemaContainer');
+        const id = Math.random().toString(36).substr(2, 9);
+        const html = `
+          <div class="form-group" style="background: var(--salvia-fondo); padding: var(--spacing-sm); border-radius: var(--radius); margin-bottom: var(--spacing-sm);">
+            <label for="conducta-${id}">Conducta problema</label>
+            <input type="text" id="conducta-${id}" class="conducta-nombre" placeholder="Ej: Automutilación" required>
+            <label for="conducta-veces-${id}" style="margin-top: var(--spacing-sm);">Cantidad de veces</label>
+            <input type="number" id="conducta-veces-${id}" class="conducta-veces" min="0" required>
+            <label for="conducta-intensidad-${id}" style="margin-top: var(--spacing-sm);">Intensidad (0-10)</label>
+            <input type="number" id="conducta-intensidad-${id}" class="conducta-intensidad" min="0" max="10" required>
+            <button type="button" class="btn-outline btn-small" onclick="this.parentElement.remove()" style="margin-top: var(--spacing-sm);">Eliminar</button>
+          </div>
+        `;
+        container.insertBefore(document.createRange().createContextualFragment(html), container.lastElementChild);
+      },
+
+      addHabilidad() {
+        const container = document.getElementById('habilidadesContainer');
+        const id = Math.random().toString(36).substr(2, 9);
+        const html = `
+          <div class="form-group" style="background: var(--salvia-fondo); padding: var(--spacing-sm); border-radius: var(--radius); margin-bottom: var(--spacing-sm);">
+            <label for="habilidad-${id}">Habilidad DBT usada</label>
+            <select id="habilidad-${id}" class="habilidad-nombre" required>
+              <option value="">Seleccionar habilidad</option>
+              <option value="Mindfulness">Mindfulness</option>
+              <option value="Tolerancia al Malestar">Tolerancia al Malestar</option>
+              <option value="Regulación Emocional">Regulación Emocional</option>
+              <option value="Efectividad Interpersonal">Efectividad Interpersonal</option>
+              <option value="Caminar el Camino del Medio">Caminar el Camino del Medio</option>
+            </select>
+            <label for="habilidad-veces-${id}" style="margin-top: var(--spacing-sm);">Veces que la usaste</label>
+            <input type="number" id="habilidad-veces-${id}" class="habilidad-veces" min="0" required>
+            <label for="habilidad-tiempo-${id}" style="margin-top: var(--spacing-sm);">Tiempo (minutos)</label>
+            <input type="number" id="habilidad-tiempo-${id}" class="habilidad-tiempo" min="0" required>
+            <button type="button" class="btn-outline btn-small" onclick="this.parentElement.remove()" style="margin-top: var(--spacing-sm);">Eliminar</button>
+          </div>
+        `;
+        container.insertBefore(document.createRange().createContextualFragment(html), container.lastElementChild);
+      },
+
+      addPlanCrisis() {
+        const container = document.getElementById('planesContainer');
+        const id = Math.random().toString(36).substr(2, 9);
+        const html = `
+          <div class="form-group" style="background: var(--salvia-fondo); padding: var(--spacing-sm); border-radius: var(--radius); margin-bottom: var(--spacing-sm);">
+            <label for="plan-${id}">Plan/Uso de Crisis</label>
+            <input type="text" id="plan-${id}" class="plan-nombre" placeholder="Ej: Agua fría, Respiración 4-7-8" required>
+            <label for="plan-veces-${id}" style="margin-top: var(--spacing-sm);">Veces que lo usaste</label>
+            <input type="number" id="plan-veces-${id}" class="plan-veces" min="0" required>
+            <button type="button" class="btn-outline btn-small" onclick="this.parentElement.remove()" style="margin-top: var(--spacing-sm);">Eliminar</button>
+          </div>
+        `;
+        container.insertBefore(document.createRange().createContextualFragment(html), container.lastElementChild);
+      },
+
+      async handleNuevoRegistroDiario(event) {
+        event.preventDefault();
+
+        const conductasProblema = [];
+        document.querySelectorAll('.conducta-nombre').forEach(el => {
+          const idx = document.querySelectorAll('.conducta-nombre').indexOf(el);
+          conductasProblema.push({
+            nombre: el.value,
+            veces: parseInt(document.querySelectorAll('.conducta-veces')[idx].value),
+            intensidad: parseInt(document.querySelectorAll('.conducta-intensidad')[idx].value)
+          });
+        });
+
+        const habilidades = [];
+        document.querySelectorAll('.habilidad-nombre').forEach(el => {
+          const idx = document.querySelectorAll('.habilidad-nombre').indexOf(el);
+          habilidades.push({
+            nombre: el.value,
+            veces: parseInt(document.querySelectorAll('.habilidad-veces')[idx].value),
+            tiempoMinutos: parseInt(document.querySelectorAll('.habilidad-tiempo')[idx].value)
+          });
+        });
+
+        const planesUsosCrisis = [];
+        document.querySelectorAll('.plan-nombre').forEach(el => {
+          const idx = document.querySelectorAll('.plan-nombre').indexOf(el);
+          planesUsosCrisis.push({
+            nombre: el.value,
+            veces: parseInt(document.querySelectorAll('.plan-veces')[idx].value)
+          });
+        });
+
+        const notas = document.getElementById('notasRegistroDiario').value;
+
+        const result = await crearRegistroDiario(this.usuario.uid, {
+          conductasProblema,
+          habilidades,
+          planesUsosCrisis,
+          notas
+        });
+
+        if (result.success) {
+          this.closeModal('modalNuevoRegistroDiario');
+          this.loadPacienteDashboard();
+          this.showAlert(null, 'Registro guardado exitosamente', 'success', 3000);
+        } else {
+          alert('Error: ' + result.error);
+        }
+      },
+
+      async handleNuevoRegistroAnimico(event) {
+        event.preventDefault();
+        // TODO: Implementar lógica para crear registro anímico
+        alert('Funcionalidad en desarrollo');
+      },
+
+      async handleVincularProfesional(event) {
+        event.preventDefault();
+        const codigo = document.getElementById('codigoAccesoProfesional').value;
+        const alert = document.getElementById('alertVincular');
+
+        const result = await vincularConProfesional(this.usuario.uid, codigo);
+
+        if (result.success) {
+          this.showAlert(alert, 'Profesional vinculado exitosamente', 'success');
+          setTimeout(() => {
+            this.closeModal('modalVincularProfesional');
+            this.loadPacienteDashboard();
+          }, 1500);
+        } else {
+          this.showAlert(alert, result.error, 'error');
+        }
+      },
+
+      async handleNuevoPaciente(event) {
+        event.preventDefault();
+        // TODO: Implementar lógica para crear paciente
+        alert('Funcionalidad en desarrollo');
+      },
+
+      // ===== UTILIDADES =====
+      switchTab(tabName) {
+        // Desactivar todos los tabs
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(tc => tc.classList.add('hidden'));
+
+        // Activar el tab seleccionado
+        event.target.classList.add('active');
+        const mapping = {
+          'registrosDiarios': 'registrosDiarios',
+          'registrosAnimicos': 'registrosAnimicos',
+          'misProfesionales': 'misProfesionales'
+        };
+        document.getElementById(mapping[tabName]).classList.remove('hidden');
+      },
+
+      showAlert(element, message, type, duration = 5000) {
+        if (!element) {
+          console.log(message);
+          return;
+        }
+
+        element.textContent = message;
+        element.className = `alert show alert-${type}`;
+
+        if (duration) {
+          setTimeout(() => {
+            element.classList.remove('show');
+          }, duration);
+        }
+      },
+
+      viewRegistroDiario(id) {
+        alert('Ver detalle de registro diario: ' + id);
+      },
+
+      viewRegistroAnimico(id) {
+        alert('Ver detalle de registro anímico: ' + id);
+      },
+
+      viewPaciente(uid) {
+        alert('Ver registros del paciente: ' + uid);
+      }
+    };
+
+    // Inicializar app
+    app.init();
+  </script>
+</body>
+</html>
