@@ -1,4 +1,6 @@
-# Vida Plena - App de Registros DBT y Anímicos
+# Permanecer - App de Registros DBT y Anímicos
+
+> Los identificadores técnicos de Firebase (`vidaplena-app`) y el archivo `vidaplena-app-config.js` mantienen su nombre original para que la app siga conectada a su base de datos.
 
 ## 📋 Descripción
 

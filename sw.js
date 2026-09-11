@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vida-plena-v1';
+const CACHE_NAME = 'permanecer-v1';
 const ASSETS_TO_CACHE = [
   '/',
   '/index.html',

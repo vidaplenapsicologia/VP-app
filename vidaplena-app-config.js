@@ -1,5 +1,5 @@
 // ============================================================================
-// VIDA PLENA - CONFIGURACIÓN FIREBASE
+// PERMANECER - CONFIGURACIÓN FIREBASE
 // ============================================================================
 // Este archivo centraliza la configuración de Firebase y funciones auxiliares
 
